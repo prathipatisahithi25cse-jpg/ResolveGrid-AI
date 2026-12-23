@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import crypto from 'node:crypto';
@@ -13,12 +14,17 @@ import type {
   StatusHistoryEntry,
 } from '../src/types.js';
 
-const DEFAULT_DB_PATH = path.resolve(process.cwd(), 'data', 'resolvegrid.sqlite');
+const IS_VERCEL = Boolean(process.env.VERCEL);
+const DEFAULT_DATA_DIR = IS_VERCEL
+  ? path.join(os.tmpdir(), 'resolvegrid-data')
+  : path.resolve(process.cwd(), 'data');
+
+const DEFAULT_DB_PATH = path.join(DEFAULT_DATA_DIR, 'resolvegrid.sqlite');
 const DB_PATH = process.env.DATABASE_PATH
   ? path.resolve(process.cwd(), process.env.DATABASE_PATH)
   : DEFAULT_DB_PATH;
 
-const UPLOADS_DIR = path.resolve(process.cwd(), 'data', 'uploads');
+const UPLOADS_DIR = path.join(DEFAULT_DATA_DIR, 'uploads');
 
 let dbInstance: DatabaseSync | null = null;
 
