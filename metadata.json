@@ -1,0 +1,8 @@
+{
+  "name": "Remix ResolveGrid AI",
+  "description": "AI-powered citizen grievance intelligence, Issue DNA profiling, and smart department routing platform for digital public infrastructure.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
